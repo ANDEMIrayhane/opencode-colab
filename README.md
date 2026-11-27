@@ -66,6 +66,17 @@ placeholders et le pilotage navigateur (saisie de la cellule + lecture de l’UR
 
 Commande : `python3 -m pytest tests/test_bootstrap.py -q` → 11 passed.
 
+L’interface `client.py` est en outre instanciée sous Xvfb pendant la revue :
+`xvfb-run -a python3 -c "…; client.App().update_idletasks()…"`. Ce test a
+détecté et fait corriger une spécification `pady` invalide en Tkinter.
+
+## Design
+
+L’interface suit une charte d’instrument de travail sombre (Linear / Raycast /
+Warp) : une seule couleur d’accent, dense, état visible en permanence, raccourcis
+clavier. Voir [docs/README.md](docs/README.md) et les quatre visuels du dossier
+`docs/`.
+
 ## Améliorations évaluées en ligne
 
 - `opencode pair --remote --yes` existe bien et est non interactif, **mais** le
